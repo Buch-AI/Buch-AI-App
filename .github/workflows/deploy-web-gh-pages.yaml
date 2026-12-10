@@ -11,8 +11,8 @@ permissions:
   id-token: write
 
 jobs:
-  scan-vulnerabilities:
-    name: Scan Vulnerabilities
+  security-scan:
+    name: Security scan
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
@@ -24,7 +24,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   build:
-    needs: scan-vulnerabilities
+    needs: security-scan
     environment: github-pages
     runs-on: ubuntu-latest
     steps:
